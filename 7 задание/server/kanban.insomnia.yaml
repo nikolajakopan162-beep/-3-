@@ -1,0 +1,59 @@
+type: collection.insomnia.rest/5.0
+name: Канбан
+meta:
+  id: kanban-api
+  created: 2026-12-08
+  modified: 2026-12-08
+collection:
+  - name: auth
+    children:
+      - name: register
+        request:
+          method: POST
+          url: "{{ _.baseUrl }}/auth/register"
+          headers:
+            - name: Content-Type
+              value: application/json
+          body:
+            mimeType: application/json
+            text: '{"email":"ivan@example.com","password":"test1234"}'
+      - name: login Anna
+        request:
+          method: POST
+          url: "{{ _.baseUrl }}/auth/login"
+          headers:
+            - name: Content-Type
+              value: application/json
+          body:
+            mimeType: application/json
+            text: '{"email":"anna@example.com","password":"qwerty123"}'
+      - name: logout
+        request:
+          method: POST
+          url: "{{ _.baseUrl }}/auth/logout"
+  - name: cards
+    children:
+      - name: get cards
+        request:
+          method: GET
+          url: "{{ _.baseUrl }}/cards"
+      - name: create card
+        request:
+          method: POST
+          url: "{{ _.baseUrl }}/cards"
+          headers:
+            - name: Content-Type
+              value: application/json
+          body:
+            mimeType: application/json
+            text: '{"title":"Карточка из Insomnia"}'
+      - name: delete Anna card
+        request:
+          method: DELETE
+          url: "{{ _.baseUrl }}/cards/1"
+      - name: delete Boris card
+        request:
+          method: DELETE
+          url: "{{ _.baseUrl }}/cards/3"
+environment:
+  baseUrl: http://localhost:3001
